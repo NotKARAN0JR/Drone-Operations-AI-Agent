@@ -15,7 +15,12 @@ class DataStore:
         self._client = None
 
         if self.use_google_sheets:
-            self._client = self._build_sheets_client()
+            try:
+                self._client = self._build_sheets_client()
+            except Exception:
+                # Fall back to CSV if Sheets credentials or APIs are misconfigured.
+                self.use_google_sheets = False
+                self._client = None
 
     def _build_sheets_client(self):
         try:
@@ -31,9 +36,21 @@ class DataStore:
         creds_info = json.loads(creds_json)
         creds = Credentials.from_service_account_info(
             creds_info,
-            scopes=["https://www.googleapis.com/auth/spreadsheets"],
+            scopes=[
+                "https://www.googleapis.com/auth/spreadsheets",
+                "https://www.googleapis.com/auth/drive",
+            ],
         )
-        return gspread.authorize(creds)
+        client = gspread.authorize(creds)
+        try:
+            client.open(self.sheet_name)
+        except Exception as exc:
+            email = creds_info.get("client_email", "service account")
+            raise RuntimeError(
+                f"Unable to open Google Sheet '{self.sheet_name}'. "
+                f"Ensure it is shared with {email} and the API scopes are correct."
+            ) from exc
+        return client
 
     def _read_csv(self, name: str) -> List[Dict[str, Any]]:
         path = self.data_dir / f"{name}.csv"

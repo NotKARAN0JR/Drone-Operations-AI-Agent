@@ -1,4 +1,4 @@
-project_id,client,location,required_skill,required_cert,start_date,end_date,priority,status,pilot_id,drone_id
-PRJ001,Client A,Bangalore,Mapping,DGCA,2026-02-12,2026-02-14,High,Open,,
-PRJ002,Client B,Mumbai,Inspection,"DGCA,NightOps",########,########,Urgent,Open,,
-PRJ003,Client C,Bangalore,Thermal,DGCA,2026-02-13,2026-02-15,Standard,Active,P004,D004
+project_id,project_name,required_skill_level,required_certifications,required_drone_capabilities,location,start_date,end_date,pilot_id,drone_id,priority,status
+PRJ001,Client A,Mapping,DGCA,,Bangalore,2026-02-12,2026-02-14,P001,D001,High,Active
+PRJ002,Client B,Inspection,"DGCA,NightOps",,Mumbai,2026-02-10,2026-02-10,,,Urgent,Open
+PRJ003,Client C,Thermal,DGCA,,Bangalore,2026-02-13,2026-02-15,P004,D004,Standard,Active

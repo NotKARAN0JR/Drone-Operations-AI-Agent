@@ -1,5 +1,5 @@
-pilot_id,name,skills,certification,location,status,current_as,available_from
-P001,Arjun,"Mapping,Survey",DGCA,Bangalore,Available,,2026-02-10
-P002,Neha,Inspection,DGCA,Mumbai,Assigned,Project-A,########
-P003,Rohit,Inspection,DGCA,Mumbai,Available,,########
-P004,Sneha,"Survey,Thermal","DGCA,NightOps",Bangalore,On Leave,,2026-03-01
+pilot_id,name,skill_level,certifications,drone_experience,current_location,current_assignment,status,available_from
+P001,Arjun,"Mapping,Survey",DGCA,,Bangalore,PRJ001,Assigned,2026-02-10
+P002,Neha,Inspection,DGCA,,Mumbai,Project-A,Assigned,2026-02-10
+P003,Rohit,Inspection,DGCA,,Mumbai,,Available,2026-02-10
+P004,Sneha,"Survey,Thermal","DGCA,NightOps",,Bangalore,,On Leave,2026-03-01

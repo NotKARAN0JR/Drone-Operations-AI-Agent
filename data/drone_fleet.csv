@@ -1,5 +1,5 @@
-drone_id,model,capabilitie,status,location,current_as,maintenance_due
-D001,DJI M300,"LiDAR,RGB",Available,Bangalore,,2026-02-20
-D002,DJI Mavic 3,RGB,Maintenance,Mumbai,,2026-02-10
-D003,DJI Mavic 3 Thermal,Thermal,Available,Mumbai,,########
-D004,Autel Evo II,"Thermal,RGB",Available,Bangalore,,########
+drone_id,model,serial_number,capabilities,current_assignment,status,location,last_maintenance_date
+D001,DJI M300,,"LiDAR,RGB",PRJ001,Deployed,Bangalore,2026-02-20
+D002,DJI Mavic 3,,RGB,,Maintenance,Mumbai,2026-02-10
+D003,DJI Mavic 3 Thermal,,Thermal,,Available,Mumbai,2026-02-10
+D004,Autel Evo II,,"Thermal,RGB",,Available,Bangalore,2026-02-10
